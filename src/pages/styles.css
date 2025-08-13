@@ -1,0 +1,209 @@
+/* ============== Design Tokens ============== */
+:root{
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --text: #222;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #111827;
+  --primary-contrast: #fff;
+  --accent: #0ea5e9;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --shadow: 0 4px 12px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --space: 12px;
+  --space-lg: 20px;
+  --font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ============== Base ============== */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  margin:0;
+}
+
+/* Container (shared) */
+.container, .leads-container{
+  padding: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Headings */
+h1,h2,h3{margin:0 0 12px}
+h2{font-size:1.8rem;font-weight:600}
+h3{font-size:1.3rem}
+
+/* ============== App Shell (topbar + tabs) ============== */
+.app-shell{}
+.topbar{
+  position: sticky; top:0; z-index: 20;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.topbar__left{display:flex;align-items:center;gap:10px;font-weight:600}
+.topbar__right{font-size:.9rem;color:var(--muted)}
+
+.tabs{
+  background: #f3f4f6;
+  border-radius: var(--radius-sm);
+  display:flex; gap:6px;
+  padding:4px; width:max-content; margin:16px 0;
+}
+.tab{
+  padding:8px 18px; border-radius: 10px; border:1px solid rgba(0,0,0,0.08);
+  background:#fff; color:#111; font-weight:600; cursor:pointer;
+}
+.tab--active{box-shadow: var(--shadow); border-color: transparent}
+
+/* ============== Cards ============== */
+.cards-grid{
+  display:grid; gap:16px; grid-template-columns: repeat(12,1fr);
+}
+.card{ grid-column: span 3;
+  background: var(--panel); border:1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 16px;
+}
+.card__title{color:var(--muted); font-size:.9rem; display:flex; align-items:center; gap:6px}
+.card__metric{font-size:1.6rem; font-weight:700; margin-top:6px}
+.card__sub{font-size:.85rem; color:var(--muted)}
+
+/* ============== Buttons ============== */
+.btn{
+  background: var(--primary); color: var(--primary-contrast);
+  border: none; border-radius: 10px; padding: 9px 14px;
+  font-weight:600; cursor:pointer; transition:.2s ease;
+}
+.btn:hover{filter:brightness(0.92)}
+.btn--ghost{background:#fff; color:#111; border:1px solid var(--border)}
+.btn--danger{background: var(--danger)}
+.btn--success{background: var(--success)}
+.btn--icon{padding:6px 9px; border-radius:8px}
+
+/* ============== Inputs & Fields ============== */
+.field{display:flex; flex-direction:column; gap:6px}
+.field__label{font-size:.85rem; color:var(--muted)}
+.input,.select,.textarea,
+.lead-form input,.lead-form select,.lead-form textarea{
+  padding:10px; border-radius:10px; border:1px solid var(--border);
+  background:#fff; outline:none; font-size:.95rem;
+}
+.textarea{min-height:90px; resize:vertical}
+.field__error,.error{color:var(--danger); font-size:12px; margin-top:4px}
+.checkbox-label{display:flex; align-items:center; gap:8px}
+
+/* Grid helpers for forms */
+.grid-2{display:grid; gap:12px; grid-template-columns: repeat(2,1fr)}
+.grid-3{display:grid; gap:12px; grid-template-columns: repeat(3,1fr)}
+@media (max-width: 900px){
+  .card{grid-column: span 6}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+}
+
+/* ============== Filters Bar ============== */
+.filters{
+  display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin: 16px 0;
+}
+.filters__spacer{flex:1}
+
+/* ============== Tables ============== */
+.table, .batch-table, .preview-table{
+  width:100%; border-collapse:collapse; background:#fff;
+  border:1px solid var(--border); border-radius: 12px; overflow:hidden;
+  box-shadow: var(--shadow);
+}
+.table th, .table td,
+.batch-table th,.batch-table td,
+.preview-table th,.preview-table td{
+  padding:12px; border-bottom:1px solid var(--border); text-align:left;
+  font-size:.92rem;
+}
+.table th, .batch-table th, .preview-table th{
+  background:#f8fafc; color:#111; font-weight:700;
+}
+.table tr:hover tbody tr:hover{background:#fcfcfc}
+.table--compact th,.table--compact td{padding:10px}
+.table__actions{display:flex; gap:8px; justify-content:flex-end}
+.empty-state{padding:24px; text-align:center; color:var(--muted)}
+
+/* ============== Modal ============== */
+.modal{
+  position: fixed; inset:0; background: rgba(0,0,0,.45);
+  display:flex; align-items:center; justify-content:center; padding:20px; z-index:50;
+}
+.modal__content{
+  width:min(820px, 96vw); background:#fff; border-radius:14px;
+  border:1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,.25);
+}
+.modal__header{display:flex; justify-content:space-between; align-items:center; padding:16px 18px; border-bottom:1px solid var(--border)}
+.modal__title{font-size:1.1rem; font-weight:700}
+.modal__body{padding:18px}
+.modal__footer{display:flex; justify-content:flex-end; gap:10px; padding:16px 18px; border-top:1px solid var(--border)}
+
+/* ============== Badges / Status ============== */
+.badge{display:inline-flex; align-items:center; gap:6px; padding:2px 8px; border-radius:999px; font-size:.75rem; font-weight:600}
+.badge--ok{background:#ecfdf5; color:#065f46}
+.badge--warn{background:#fef3c7; color:#92400e}
+.badge--danger{background:#fee2e2; color:#991b1b}
+.status-paid{color: var(--success); font-weight:600}
+.status-pending{color: var(--danger); font-weight:600}
+.lead-type{background:#2563eb; color:#fff; padding:2px 8px; border-radius:6px; font-size:.75rem}
+
+/* ============== Existing Leads Page styles (kept & tuned) ============== */
+.leads-container{ /* keep existing name for this page */ }
+
+.stats-bar{
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  justify-content:space-between; margin-bottom: 20px;
+}
+.stats-bar span{font-size:1rem; font-weight:600}
+.stats-bar .green{color:var(--success)}
+.stats-bar .red{color:var(--danger)}
+.stats-bar .btn{background: var(--primary)}
+
+.lead-form{
+  display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px;
+}
+.lead-form textarea{min-width:280px}
+
+.lead-card{
+  background: var(--panel); border:1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 16px; margin-bottom: 18px;
+}
+.lead-header{font-size:1.05rem; display:flex; align-items:center; gap:8px; margin-bottom:6px; font-weight:700}
+.lead-notes{font-style:italic; font-size:.9rem; color:var(--muted)}
+
+.batch-table{margin-top:12px}
+
+/* Preview table (fix stray 'x' and unify) */
+.preview-table{margin-top:16px}
+
+/* Input group (error helper) */
+.input-group{display:flex; flex-direction:column; gap:6px; margin-bottom:10px}
+.input-group input,.input-group select,.input-group textarea{
+  padding:10px; border-radius:10px; border:1px solid var(--border); background:#fff;
+}
+
+/* ============== Utilities ============== */
+.muted{color:var(--muted)}
+.right{margin-left:auto}
+.hide{display:none}
+
+/* Dark mode hook (optional) */
+@media (prefers-color-scheme: dark){
+  /* You can extend later; keeping minimal right now */
+}
